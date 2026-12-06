@@ -1,0 +1,13 @@
+<div class="page-head"><h1>Projects</h1><p class="intro">Selected engineering work from Oracle Cloud Infrastructure, AWS, and earlier roles.</p></div><div class="grid"><article class="project"><p class="kicker">OCI</p><h2>Proxy health reporting</h2><p>Built an independently deployable Layer 7 proxy health reporter with a durable outbox and asynchronous retries.</p><p class="result">Validated outage recovery across two replicas with 101 local integration checks.</p></article><article class="project"><p class="kicker">OCI</p><h2>Control-plane work requests</h2><p>Built an API and CLI for operators to locate failed work requests.</p><p class="result">Used indexed and paginated queries with a 10-second server-side deadline.</p></article><article class="project"><p class="kicker">OCI</p><h2>Service observability</h2><p>Built Grafana dashboards, Terraform-managed alerts, and troubleshooting runbooks.</p><p class="result">Surfaced API failures and workflow latency across three control-plane services.</p></article><article class="project"><p class="kicker">AWS REDSHIFT</p><h2>Traffic and cluster lifecycle</h2><p>Introduced monitoring and traffic controls and improved handling of cluster lifecycle edge cases.</p><p class="result">85% fewer overload incidents and 28% fewer stuck clusters. Lifecycle improvements saved approximately $260K per month across regions.</p></article><article class="project"><p class="kicker">AWS REDSHIFT</p><h2>Resource optimization</h2><p>Developed machine learning models to improve resource utilization.</p><p class="result">Reduced wasted capacity by up to 70%.</p></article><article class="project"><p class="kicker">AI ROBOTO EDU</p><h2>Course search and page performance</h2><p>Added real-time autocomplete, keyword highlighting, lazy loading, and code splitting.</p><p class="result">Reduced average search time by 40% and page load time by 45%.</p></article><article class="project"><p class="kicker">TIANJIN TEDA</p><h2>Retail inventory management</h2><p>Built retail management software and added real-time inventory tracking with automated reorder alerts.</p><p class="result">Deployed in 20+ stores managing 100K+ SKUs. Reduced stockouts by 30%.</p></article></div>
+<section><h2>Personal &amp; academic projects</h2>
+<div class="grid">
+{{ range .Params.sections }}
+{{ range .content.items }}
+<article class="project">
+<h3>{{ .title }}</h3>
+<p>{{ .description }}</p>
+<p><a href="{{ .url }}">View project</a></p>
+</article>
+{{ end }}
+{{ end }}
+</div></section>

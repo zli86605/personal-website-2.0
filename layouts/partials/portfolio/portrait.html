@@ -1,0 +1,3 @@
+{{- $author := .Site.GetPage "/authors/admin" -}}
+{{- $portrait := $author.Resources.GetMatch "avatar.jpg" -}}
+{{- return ($portrait.Fill "800x800 webp") -}}

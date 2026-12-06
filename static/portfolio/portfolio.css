@@ -1,0 +1,48 @@
+
+:root{color-scheme:light;--paper:#f7f8f4;--ink:#172d28;--muted:#465e56;--line:#cbd6ce;--dark:#102e28;--lime:#d8fa9d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.24em}
+a:focus-visible{outline:3px solid #538526;outline-offset:5px}
+.wrap{width:min(70rem,calc(100% - 3rem));margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+nav,.links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+nav{justify-content:space-between;padding-block:1.15rem}
+.brand{font-weight:750;text-decoration:none}
+.portrait{display:block;width:100%;aspect-ratio:1;max-height:27rem;object-fit:cover;object-position:center;border-radius:.75rem;background:#dce6db}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(3rem,9vw,7.5rem)}
+.kicker,.date{font-size:.875rem;letter-spacing:.08em;color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.055em}
+h1{font-size:clamp(3.5rem,7.7vw,7.5rem);margin-block:.8rem 1.35rem}
+h1 span{display:block;font-size:.51em;letter-spacing:-.04em;margin-top:.25em}
+.intro{max-width:34rem;font-size:clamp(1.1rem,2vw,1.35rem);color:var(--muted)}
+.hero .links{margin-top:1.65rem}
+.button{display:inline-block;background:var(--dark);color:white;padding:.65rem 1.05rem;border-radius:.35rem;text-decoration:none;font-weight:650}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);padding-block:1.5rem;border-block:1px solid var(--line)}
+.metric{padding:0 1.25rem;border-left:1px solid var(--line)}
+.metric:first-child{border:0;padding-left:0}
+.metric strong{display:block;font:400 clamp(2rem,5vw,4rem)/1.1 Georgia,serif;letter-spacing:-.065em}
+.metric span{display:block;margin-top:.4rem;color:var(--muted)}
+section{padding-block:clamp(2.75rem,6vw,5rem)}
+h2{font-size:clamp(2.6rem,6vw,5rem);margin-bottom:1.6rem}
+.job{display:grid;grid-template-columns:1fr 1.55fr;gap:1.25rem;border-top:1px solid var(--line);padding-block:1.35rem}
+h3{font-size:1.18rem;line-height:1.35}
+.role,.job p,.skills{color:var(--muted)}
+.job .date{display:block;margin-top:.3rem}
+footer{background:var(--dark);color:#f5f9ef;padding-block:3.5rem}
+footer h2{margin-bottom:1.15rem}
+footer a:hover{color:var(--lime)}
+@media(max-width:720px){.hero,.job{grid-template-columns:1fr}.job{gap:.55rem}.hero{padding-top:3.25rem}.metric{padding-inline:.65rem}.metric span{font-size:.88rem}}
+@media(max-width:400px){.wrap{width:calc(100% - 2rem)}nav .links{gap:.7rem}h1{font-size:3.2rem}}
+
+nav [aria-current=page]{font-weight:750;text-decoration-thickness:.16em}
+.page-head{padding-block:clamp(3rem,8vw,6rem) 2rem}
+.page-head h1{font-size:clamp(3.2rem,9vw,7rem)}
+.job ul{margin:0;padding-left:1.15rem;color:var(--muted)}
+.job li+li{margin-top:.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;padding-bottom:4rem}
+.project{padding:1.5rem;border:1px solid var(--line);border-radius:.65rem;background:#fff}
+.project h2{font-size:2rem;line-height:1.08;margin:.55rem 0 .75rem}
+.project p+p{margin-top:.75rem}
+.project .result{border-top:1px solid var(--line);padding-top:.75rem;color:var(--muted)}

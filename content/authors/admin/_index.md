@@ -182,3 +182,7 @@ My job interests include:
 - Back-end Software Engineer
 
 
+
+---
+
+Software engineer based in Seattle, building distributed backend services and cloud infrastructure at OCI and previously AWS.

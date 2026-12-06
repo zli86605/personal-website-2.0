@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zeyu (Catherine) Li, software engineer focused on cloud infrastructure and distributed backend systems.">
+<title>{{ .Title }} | Zeyu (Catherine) Li</title>
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="{{ "/portfolio/portfolio.css" | relURL }}">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="{{ "/" | relURL }}">Zeyu Li</a>
+<div class="links">
+{{ range slice (dict "label" "Bio" "path" "/" "view" "home") (dict "label" "Experience" "path" "/experience/" "view" "experience") (dict "label" "Projects" "path" "/projects/" "view" "projects") }}
+<a href="{{ .path | relURL }}"{{ if eq $.Params.portfolio_view .view }} aria-current="page"{{ end }}>{{ .label }}</a>
+{{ end }}
+<a href="#contact">Contact</a>
+</div></nav></header>
+<main class="wrap">
+{{ partial (printf "portfolio/%s.html" .Params.portfolio_view) . }}
+</main>
+<footer id="contact"><div class="wrap"><h2>Get in touch</h2><div class="links"><a href="https://www.linkedin.com/in/catherinezy-li/">LinkedIn</a><a href="https://github.com/zli86605">GitHub</a><a href="mailto:Catherine41313@gmail.com">Email</a></div></div></footer>
+</body>
+</html>

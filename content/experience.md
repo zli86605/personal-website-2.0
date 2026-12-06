@@ -1,7 +1,8 @@
 ---
 title: 'Experience'
 date: 2023-10-24
-type: landing
+type: portfolio
+portfolio_view: experience
 
 design:
   spacing: '5rem'

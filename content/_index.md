@@ -1,7 +1,8 @@
 ---
 title: 'Home'
 date: 2023-10-24
-type: landing
+type: portfolio
+portfolio_view: home
 
 # Page sections
 sections:
