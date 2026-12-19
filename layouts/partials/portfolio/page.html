@@ -15,6 +15,7 @@
 {{ range slice (dict "label" "Bio" "path" "/" "view" "home") (dict "label" "Experience" "path" "/experience/" "view" "experience") (dict "label" "Projects" "path" "/projects/" "view" "projects") }}
 <a href="{{ .path | relURL }}"{{ if eq $.Params.portfolio_view .view }} aria-current="page"{{ end }}>{{ .label }}</a>
 {{ end }}
+<a href="{{ "/" | relURL }}#publications">Publications</a>
 <a href="#contact">Contact</a>
 </div></nav></header>
 <main class="wrap">

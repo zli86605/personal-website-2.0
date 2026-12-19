@@ -1,0 +1,19 @@
+{
+  "scholar": "https://scholar.google.com/citations?user=Kkf5Nz4AAAAJ&hl=en",
+  "papers": [
+    {
+      "date": "2026-12-03",
+      "title": "MCPPO-Scheduler: A Deep Reinforcement Learning Framework for Latency-Optimized Intelligent Service Scheduling in Multi-Cloud Environments",
+      "authors": "Zeyu Li, Yue Wang",
+      "venue": "Global Scientific Frontiers 1(3), 160–171",
+      "url": "https://journals.conferencedetails.com/index.php/GSF/article/view/38"
+    },
+    {
+      "date": "2026-06-25",
+      "title": "H2-LBM: A Hierarchical Hybrid Deep Reinforcement Learning Framework for L7 Load Balancing and Global Traffic Scheduling in Multi-Cloud LLM Serving",
+      "authors": "Chengde Xu, Chongye Wang, Zeyu Li",
+      "venue": "Fundamental Scientific Reports in Multidisciplinary Areas 2(02), 109–120",
+      "url": "https://fsrma.org/index.php/FSRMA/article/view/98"
+    }
+  ]
+}

@@ -9,3 +9,16 @@
 <div class="metric"><strong>~$260K</strong><span>saved per month across regions</span></div>
 </div>
 <section><h2>About</h2><p class="intro">I work on cloud control planes, asynchronous workflows, and service reliability. At Oracle Cloud Infrastructure, I build operator tools and resilient services. At AWS, I worked on cluster lifecycle and traffic management for Amazon Redshift.</p></section>
+{{ with site.Data.research }}
+<section id="publications" aria-labelledby="publications-title">
+<h2 id="publications-title">Publications</h2>
+{{ range sort .papers "date" "desc" }}
+<article class="job">
+<p class="date"><time datetime="{{ .date }}">{{ time.Format "Jan 2006" .date }}</time></p>
+<div><h3><a href="{{ .url }}">{{ .title }}</a></h3>
+<p>{{ .authors }}</p>{{ with .venue }}<p>{{ . }}</p>{{ end }}</div>
+</article>
+{{ end }}
+{{ with .scholar }}<a href="{{ . }}">View all publications on Google Scholar</a>{{ end }}
+</section>
+{{ end }}
