@@ -19,15 +19,19 @@ def merge(data, html):
     if not rows or doc.select_one("#gsc_prf_in").get_text(strip=True) != "Zeyu Li":
         raise ValueError("Scholar profile unavailable or unexpected")
     papers = data["papers"]
-    titles = {key(p["title"]) for p in papers}
+    titles = {key(p["title"]): p for p in papers}
     ids = {p.get("id") for p in papers}
+    added = []
     for row in rows:
         a = row.select_one("a.gsc_a_at")
         title = a.get_text(strip=True)
         ident = parse_qs(urlsplit(a["href"]).query)["citation_for_view"][0]
         if not ident.startswith(user + ":") or not title:
             raise ValueError("Unexpected citation")
-        if ident in ids or key(title) in titles:
+        if ident in ids:
+            continue
+        if key(title) in titles:
+            titles[key(title)].setdefault("id", ident)
             continue
         authors, venue = row.select(".gs_gray")[:2]
         for span in venue.select(".gs_oph"):
@@ -36,10 +40,11 @@ def merge(data, html):
         if not re.fullmatch(r"20\d\d", year):
             continue
         url = base + "?" + urlencode(dict(view_op="view_citation", user=user, citation_for_view=ident, hl="en"))
-        papers.append(dict(id=ident, date=year, title=title, authors=authors.get_text(strip=True),
+        added.append(dict(id=ident, date=year, title=title, authors=authors.get_text(strip=True),
                            venue=venue.get_text(strip=True), url=url))
-        titles.add(key(title))
+        titles[key(title)] = added[-1]
         ids.add(ident)
+    papers[:] = sorted(added + papers, key=lambda p: p["date"][:4], reverse=True)
 
 if __name__ == "__main__":
     data = json.loads(path.read_text())
@@ -47,5 +52,5 @@ if __name__ == "__main__":
     with urlopen(f"{base}?user={user}&hl=en&sortby=pubdate&pagesize=100", timeout=30) as response:
         merge(data, response.read())
     print(f"Added {len(data['papers']) - n} papers")
-    if len(data["papers"]) > n:
+    if data != json.loads(path.read_text()):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")

@@ -11,14 +11,17 @@
 <section><h2>About</h2><p class="intro">I work on cloud control planes, asynchronous workflows, and service reliability. At Oracle Cloud Infrastructure, I build operator tools and resilient services. At AWS, I worked on cluster lifecycle and traffic management for Amazon Redshift.</p></section>
 {{ with site.Data.research }}
 <section id="publications" aria-labelledby="publications-title">
+<div class="pub-head">
 <h2 id="publications-title">Publications</h2>
-{{ range sort .papers "date" "desc" }}
-<article class="job">
-<p class="date"><time datetime="{{ .date }}">{{ time.Format "Jan 2006" .date }}</time></p>
+<a href="{{ .scholar }}">Google Scholar <span aria-hidden="true">↗</span></a>
+</div>
+{{ range first 4 .papers }}
+<article class="paper">
+<time class="date" datetime="{{ .date }}">{{ if eq (len .date) 4 }}{{ .date }}{{ else }}{{ time.Format "Jan 2006" .date }}{{ end }}</time>
 <div><h3><a href="{{ .url }}">{{ .title }}</a></h3>
-<p>{{ .authors }}</p>{{ with .venue }}<p>{{ . }}</p>{{ end }}</div>
+<p>{{ range $i, $name := split .authors ", " }}{{ if $i }}, {{ end }}{{ if in (slice "Zeyu Li" "Z Li") $name }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
+{{ with .venue }}<p class="venue">{{ . }}</p>{{ end }}</div>
 </article>
 {{ end }}
-{{ with .scholar }}<a href="{{ . }}">View all publications on Google Scholar</a>{{ end }}
 </section>
 {{ end }}

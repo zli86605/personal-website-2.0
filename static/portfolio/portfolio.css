@@ -46,3 +46,15 @@ nav [aria-current=page]{font-weight:750;text-decoration-thickness:.16em}
 .project h2{font-size:2rem;line-height:1.08;margin:.55rem 0 .75rem}
 .project p+p{margin-top:.75rem}
 .project .result{border-top:1px solid var(--line);padding-top:.75rem;color:var(--muted)}
+#publications{padding-top:0}
+.pub-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.75rem}
+.pub-head h2{margin:0}
+.pub-head a{font-weight:600}
+.paper{display:grid;grid-template-columns:clamp(7rem,14vw,11rem) minmax(0,1fr);gap:1rem;border-top:1px solid var(--line);padding:1.8rem 0;overflow-wrap:anywhere}
+.paper time{text-transform:uppercase;padding-top:.22rem}
+.paper h3{font-size:clamp(1.13rem,1.7vw,1.38rem);font-weight:620;line-height:1.36;text-wrap:pretty;margin-bottom:.65rem}
+.paper h3 a{text-decoration:none}
+.paper h3 a:hover,.paper h3 a:focus-visible{text-decoration:underline}
+.paper h3 a:after{content:" ↗";color:var(--muted);font-size:.85em}
+.paper .venue{color:var(--muted);font-size:.95rem}
+@media(max-width:650px){.paper{grid-template-columns:1fr;gap:.55rem;padding:1.35rem 0}.pub-head{margin-bottom:1rem}}
